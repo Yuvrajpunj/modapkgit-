@@ -415,6 +415,183 @@ h2 {
     font-size: 11px;
 }
 
+/* Movie cards */
+.movies-section {
+    padding: 20px 0 64px;
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.movie-card {
+    min-width: 0;
+    color: #eef1ff;
+}
+
+.movie-poster {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #10162f;
+}
+
+.movie-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.movie-card h3 {
+    min-height: 44px;
+    margin: 13px 0 6px;
+    color: #252943;
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.movie-card p {
+    min-height: 118px;
+    margin: 0 0 10px;
+    color: #252943;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.watch-btn {
+    display: inline-flex;
+    min-height: 34px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 15px;
+    border-radius: 7px;
+    background-color: #6957d9;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.watch-btn:hover {
+    background-color: #5140c4;
+}
+
+.poster-dark {
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 50% 42%, #0000 0 13%, #58677a 14% 15%, #111827 16% 31%, transparent 32%),
+        radial-gradient(circle at 50% 58%, #252e43, #080b16 70%);
+}
+
+.poster-dark .poster-mark {
+    position: absolute;
+    top: 20%;
+    font-size: 90px;
+    color: #dce7ff;
+    text-shadow: 0 0 12px #8cb0ff;
+}
+
+.poster-copy {
+    position: absolute;
+    bottom: 18%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-shadow: 0 2px 5px #000;
+}
+
+.poster-copy small,
+.poster-copy strong,
+.poster-copy span {
+    display: block;
+}
+
+.poster-copy small {
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+.poster-copy strong {
+    margin: 8px 0;
+    font-size: 18px;
+    letter-spacing: 12px;
+    transform: translateX(6px);
+}
+
+.poster-copy span {
+    color: #ffcd5c;
+    font-size: 11px;
+}
+
+.poster-bigg-boss {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 34%;
+    background:
+        radial-gradient(circle at 50% 32%, #59b1c5 0 9%, #8b3c4d 10% 22%, #26182d 23% 35%, transparent 36%),
+        linear-gradient(160deg, #1d160b, #4a2a09 48%, #09101b);
+}
+
+.poster-bigg-boss strong {
+    color: #ffd36b;
+    font-size: 24px;
+    text-shadow: 0 3px 0 #57370d;
+}
+
+.poster-418 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background:
+        radial-gradient(circle at 50% 35%, #d7a96c 0 2%, transparent 3%),
+        repeating-linear-gradient(90deg, #10162f 0 12%, #1c2a3a 12% 13%),
+        linear-gradient(#0d1230, #171b2b);
+}
+
+.poster-418 strong {
+    color: #d6a35c;
+    font-family: Georgia, serif;
+    font-size: 48px;
+    text-shadow: 0 3px 4px #000;
+}
+
+.poster-418 span {
+    margin-top: 70%;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.poster-blue {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background:
+        linear-gradient(150deg, transparent 0 55%, #0d3b62 56%),
+        linear-gradient(210deg, #9dc8dd 0 30%, #2b647f 31% 60%, #09111e 61%);
+}
+
+.poster-blue strong {
+    z-index: 1;
+    margin-bottom: 12%;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-style: italic;
+}
+
+@media (max-width: 900px) {
+    .movie-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
 /* Website ka About section */
 .about {
     border-top: 1px solid #e9e9f2;
@@ -541,6 +718,19 @@ footer {
     .app-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 13px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .movie-card p {
+        min-height: 96px;
+    }
+
+    .movies-section {
+        padding-bottom: 45px;
     }
 
     .app-card {
