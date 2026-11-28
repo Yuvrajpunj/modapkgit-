@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MODHUB Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="access-screen" id="accessScreen">
+    <div class="access-card">
+      <a class="brand" href="index.html">MOD<span>HUB</span></a>
+      <p class="eyebrow">ADMIN ACCESS</p>
+      <h1>Content dashboard</h1>
+      <p>Sign in to manage the MODHUB collection.</p>
+      <form class="login-form" id="loginForm">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <p class="login-error" id="loginError" role="alert" hidden>Incorrect username or password.</p>
+        <button class="primary-button" type="submit">Log in</button>
+      </form>
+      <a class="back-link" href="index.html">Back to MODHUB</a>
+    </div>
+  </main>
+
+  <div class="admin-layout" id="adminLayout" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="index.html">MOD<span>HUB</span></a>
+      <p class="sidebar-label">WORKSPACE</p>
+      <nav class="side-nav" aria-label="Admin sections">
+        <button class="nav-item active" type="button" data-view="dashboard">Dashboard</button>
+        <button class="nav-item" type="button" data-view="apps">Manage Apps</button>
+        <button class="nav-item" type="button" data-view="movies">Manage Movies</button>
+        <button class="nav-item" type="button" data-view="categories">Manage Categories</button>
+      </nav>
+      <a class="back-link" href="index.html">← View website</a>
+    </aside>
+
+    <main class="workspace">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">MODHUB ADMIN</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <span class="local-badge">Local browser data</span>
+      </header>
+
+      <p class="notice" id="notice" role="status" aria-live="polite" hidden></p>
+
+      <section class="view-panel active" id="view-dashboard">
+        <div class="welcome-card">
+          <p class="eyebrow">OVERVIEW</p>
+          <h2>Manage your collection</h2>
+          <p>Changes are saved in LocalStorage and appear on the website in this browser.</p>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Apps</span><strong id="appTotal">0</strong><small>Published in the collection</small></article>
+          <article class="stat-card"><span>Movies</span><strong id="movieTotal">0</strong><small>Published in the collection</small></article>
+          <article class="stat-card"><span>Categories</span><strong id="categoryTotal">0</strong><small>Available for selection</small></article>
+        </div>
+        <p class="storage-note">LocalStorage is tied to this browser and website origin. It is not shared across visitors or devices and can be cleared by the browser.</p>
+      </section>
+
+      <section class="view-panel" id="view-apps" hidden>
+        <div class="content-layout">
+          <form class="editor-card" id="appForm" novalidate>
+            <div class="card-heading"><div><p class="eyebrow">APP DETAILS</p><h2 id="appFormTitle">Add app</h2></div></div>
+            <input id="appId" type="hidden">
+            <label>App name<input id="appName" name="name" type="text" required maxlength="100"></label>
+            <label>App icon / image URL<input id="appImage" name="imageUrl" type="text" required placeholder="https://example.com/icon.png"></label>
+            <div class="image-preview" id="appPreview"><span class="preview-fallback">Icon preview</span><img id="appPreviewImage" alt="App icon preview" hidden></div>
+            <label>Description<textarea id="appDescription" name="description" rows="3" required maxlength="500"></textarea></label>
+            <label>Category<select id="appCategory" name="category" required></select></label>
+            <label>Version<input id="appVersion" name="version" type="text" required maxlength="40"></label>
+            <label>Authorized download link<input id="appDownload" name="downloadUrl" type="url" required placeholder="https://example.com/download"></label>
+            <div class="form-actions"><button class="primary-button" id="appSubmit" type="submit">Add app</button><button class="secondary-button" id="cancelAppEdit" type="button" hidden>Cancel editing</button></div>
+          </form>
+
+          <div class="list-card">
+            <div class="card-heading"><div><p class="eyebrow">COLLECTION</p><h2>Apps</h2></div><span class="list-count" id="appListCount">0</span></div>
+            <label class="search-field">Search apps<input id="appSearch" type="search" placeholder="Search by app name"></label>
+            <div class="managed-list" id="appList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view-panel" id="view-movies" hidden>
+        <div class="content-layout">
+          <form class="editor-card" id="movieForm" novalidate>
+            <div class="card-heading"><div><p class="eyebrow">MOVIE DETAILS</p><h2 id="movieFormTitle">Add movie</h2></div></div>
+            <input id="movieId" type="hidden">
+            <label>Movie name<input id="movieName" name="name" type="text" required maxlength="120"></label>
+            <label>Poster image URL<input id="movieImage" name="imageUrl" type="text" required placeholder="https://example.com/poster.jpg or images/poster.jpg"></label>
+            <div class="image-preview poster-preview" id="moviePreview"><span class="preview-fallback">Poster preview</span><img id="moviePreviewImage" alt="Movie poster preview" hidden></div>
+            <label>Description<textarea id="movieDescription" name="description" rows="3" required maxlength="600"></textarea></label>
+            <label>Genre / category<select id="movieCategory" name="category" required></select></label>
+            <label>Release year<input id="movieYear" name="releaseYear" type="number" min="1888" max="2100" required></label>
+            <label>Trailer URL <span class="optional">(optional)</span><input id="movieTrailer" name="trailerUrl" type="url" placeholder="https://example.com/trailer"></label>
+            <label>Authorized download link <span class="optional">(optional)</span><input id="movieDownload" name="downloadUrl" type="url" placeholder="https://example.com/download"></label>
+            <label>Authorized viewing link<input id="movieViewing" name="viewingUrl" type="url" required placeholder="https://example.com/watch"></label>
+            <div class="form-actions"><button class="primary-button" id="movieSubmit" type="submit">Add movie</button><button class="secondary-button" id="cancelMovieEdit" type="button" hidden>Cancel editing</button></div>
+          </form>
+
+          <div class="list-card">
+            <div class="card-heading"><div><p class="eyebrow">COLLECTION</p><h2>Movies</h2></div><span class="list-count" id="movieListCount">0</span></div>
+            <label class="search-field">Search movies<input id="movieSearch" type="search" placeholder="Search by movie name"></label>
+            <div class="managed-list" id="movieList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view-panel" id="view-categories" hidden>
+        <div class="category-layout">
+          <form class="editor-card category-form" id="categoryForm" novalidate>
+            <div class="card-heading"><div><p class="eyebrow">ORGANIZE CONTENT</p><h2 id="categoryFormTitle">Add category</h2></div></div>
+            <input id="categoryOriginal" type="hidden">
+            <label>Category name<input id="categoryName" name="name" type="text" required maxlength="50" placeholder="e.g. Productivity"></label>
+            <div class="form-actions"><button class="primary-button" id="categorySubmit" type="submit">Add category</button><button class="secondary-button" id="cancelCategoryEdit" type="button" hidden>Cancel editing</button></div>
+          </form>
+          <div class="list-card">
+            <div class="card-heading"><div><p class="eyebrow">AVAILABLE OPTIONS</p><h2>Categories</h2></div><span class="list-count" id="categoryListCount">0</span></div>
+            <div class="managed-list" id="categoryList"></div>
+            <p class="storage-note">Categories in use cannot be deleted. Renaming a category updates all apps and movies that use it.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="content-store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

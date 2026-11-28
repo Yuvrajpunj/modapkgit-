@@ -8,7 +8,7 @@
 <body>
   <header class="topbar">
     <a class="logo" href="#">MOD<span>HUB</span></a>
-    <nav><a href="#home"><b>Home</b></a><a href="#apps"><b>Apps</b></a><a href="#Movies"><b>Movies</b></a><a href="#about"><b>About</b></a></nav>
+    <nav><a href="#home"><b>Home</b></a><a href="#apps"><b>Apps</b></a><a href="#Movies"><b>Movies</b></a><a href="#about"><b>About</b></a><a class="admin-nav-link" href="admin.html"><b>Admin</b></a></nav>
   </header>
 
   <main>
@@ -27,99 +27,17 @@
         <span id="resultCount" class="result-count">6 apps</span>
       </div>
 
-      <div class="filters" aria-label="Filter apps">
-        <button class="filter active" data-category="All">All apps</button>
-        <button class="filter" data-category="Social">Social</button>
-        <button class="filter" data-category="Music">Music</button>
-        <button class="filter" data-category="Video">Video</button>
-        <button class="filter" data-category="Games">Games</button>
-      </div>
-
-      <div class="app-grid" id="appGrid">
-        <article class="app-card" data-name="Capcut Pro" data-category="Editing">
-          <div class="app-icon Capcut pro">◎</div><div class="app-info"><span class="category">EDITING</span><h3>Capcut Pro</h3><p>Video editing and sharing</p></div>
-          <button class="download-btn" data-link="https://files.5modapk.com/ROOT/All%20Documents%20File/Folder%2015/2%20Cap%20Cut-Cutout/CapCut-v19.9.0-MOD-OTR-(Getmodsapk.com).apk">Download</button>
-        </article>
-        <article class="app-card" data-name="Spotify" data-category="Music">
-          <div class="app-icon spotify">♫</div><div class="app-info"><span class="category">MUSIC</span><h3>Spotify</h3><p>Music and podcasts</p></div>
-          <button class="download-btn" data-link="https://files.5modapk.com/ROOT/All%20Documents%20File/Folder%201/3%20Spotify%20Music/Spotify-v9.1.92.3058-MOD-OTR-(Getmodsapk.com).apk">Download</button>
-        </article>
-        <article class="app-card" data-name="YouTube" data-category="Video">
-          <div class="app-icon youtube">▶</div><div class="app-info"><span class="category">VIDEO</span><h3>YouTube</h3><p>Videos and entertainment</p><br><p><b>Note :  Please Install MicroG Apk and Login with Google account otherwise Youtube Music always exit itself.</b></p></div>
-          <button class="download-btn" data-link="https://files.5modapk.com/ROOT/All%20Documents%20File/Folder%2015/YouTube/YouTube-Premium-v21.46.522-MOD-OTR-(Getmodsapk.com).apk">Download</button>
-        </article>
-        <article class="app-card" data-name="AnimoHub" data-category="Animes">
-          <div class="app-icon AnimoHub">▦</div><div class="app-info"><span class="category">ANIMES</span><h3>AnimoHub</h3><p>All Animes and cartoon free</p></div>
-          <button class="download-btn" data-link="https://animohub.com.in/download">Download</button>
-        </article>
-        <article class="app-card" data-name="ChatGPT" data-category="Social">
-          <div class="app-icon ChatGPT">❓</div><div class="app-info"><span class="category">SOCIAL</span><h3>ChatGPT</h3><p>AI-powered chat and writing assistant</p></div>
-          <button class="download-btn" data-link="https://files.5modapk.com/ROOT/All%20Documents%20File/Folder%2011/3%20ChatGPT%20%20NowAI/ChatGo-AI-v6.2.1.9-MOD-GMA-(Getmodsapk.com).apk">Download</button>
-        </article>
-        <article class="app-card" data-name="YT Music" data-category="Social">
-          <div class="app-icon Yt music">➤</div><div class="app-info"><span class="category">SOCIAL</span><h3>YT Music</h3><p>Music and podcasts</p><br><p><b>Note :  Please Install MicroG Apk and Login with Google account otherwise Youtube Music always exit itself.</b></p></div>
-          <button class="download-btn" data-link="https://files.5modapk.com/ROOT/All%20Documents%20File/Folder%2015/2%20YouTube%20Music-Yt%20Music/YT-Music-v9.46.51-MOD-OTR-(Getmodsapk.com).apk">Download</button>
-        </article>
-      </div>
+      <div class="filters" id="appFilters" aria-label="Filter apps"></div>
+      <div class="app-grid" id="appGrid"></div>
       <p id="emptyMessage" class="empty-message" hidden>No apps found. Try another search.</p>
     </section>
     <section class="movies-section" id="Movies">
       <div class="section-heading">
         <div><p class="eyebrow">THE COLLECTION</p><h2>Popular Movies</h2></div>
-        <span class="result-count">5 movies</span>
+        <span class="result-count" id="movieCount">5 movies</span>
       </div>
 
-      <div class="movie-grid">
-        <article class="movie-card" data-name="Backrooms">
-          <div class="movie-poster">
-            <img src="images/Backrooms.jpg" alt="Backrooms movie poster">
-          </div>
-          <h3>Backrooms</h3>
-          <p>DS4K WEB-DL | Hindi DD5.1 4K 1080p 720p &amp; 480p [x264/10Bit-HEVC]</p>
-          <a class="watch-btn" href="https://hubcloud.mov/drive/b15n0trrk1hd0cm" aria-label="Download Backrooms">Download</a>
-          <a class="watch-btn" href="https://play4u.org/tt26657236" aria-label="Watch Backrooms">Watch Online</a>
-        </article>
-
-        <article class="movie-card" data-name="Ramayana: Rise of a Legend (2026) ">
-          <div class="movie-poster poster-dark">
-            <img src="images/ramayana.jpg" alt="Ramayana: Rise of a Legend (2026) poster">
-          </div>
-          <h3>Ramayana: Rise of a Legend (2026)</h3>
-          <p>Hindi Trailer | Mystery/Thriller Exclusively on HBHub4u</p>
-          <a class="watch-btn" href="https://hubcloud.mov/drive/4ayazhzpnv1pv4m" aria-label="Download Ramayana: Rise of a Legend">Download</a>
-          <a class="watch-btn" href="https://playdrive.vip/e/AQGrE48AAgDqcw?stream=h" aria-label="Watch Ramayana: Rise of a Legend">Watch Online</a>
-        </article>
-
-        <article class="movie-card" data-name="Dhurandhar(2025) ">
-          <div class="movie-poster poster-bigg-boss">
-             <img src="images/dhurandhar.jpg" alt="Dhurandhar(2025) poster">
-          </div>
-          <h3>Dhurandhar(2025) </h3>
-          <p>WEB-DL [Hindi 2.0] 1080p 720p &amp; 480p [x264] HD</p>
-          <a class="watch-btn" href="https://hubcloud.mov/drive/hzxffn9cn9wznfb" aria-label="Download Dhurandhar(2025) ">Download</a>
-          <a class="watch-btn" href="https://play4u.org/tt33014583" aria-label="Watch Dhurandhar(2025) ">Watch Online</a>
-        </article>
-
-        <article class="movie-card" data-name="418">
-          <div class="movie-poster poster-418">
-             <img src="images/jailer.jpg" alt="418 poster">
-          </div>
-          <h3>Jailer </h3>
-          <p>[Hindi (DD5.1) &amp; Telugu] 4K 1080p 720p &amp; 480p Dual Audio</p>
-          <a class="watch-btn" href="#" aria-label="Download 418 ">Download</a>
-          <a class="watch-btn" href="" aria-label="Watch Jailer ">Watch Online</a>
-        </article>
-
-        <article class="movie-card" data-name="F1: The Movie (2025)">
-          <div class="movie-poster poster-blue">
-             <img src="images/f1.jpg" alt="F1: The Movie (2025) poster">
-          </div>
-          <h3>F1: The Movie (2025)</h3>
-          <p>WEB-DL [Hindi (DD5.1) &amp; English] 4K 1080p 720p &amp; 480p</p>
-          <a class="watch-btn" href="https://morencius.com/file/ytlqdnbuvoxn" aria-label="Download F1: The Movie (2025)">Download</a>
-          <a class="watch-btn" href="https://morencius.com/file/ytlqdnbuvoxn" aria-label="Watch F1: The Movie (2025)">Watch Online</a>
-        </article>
-      </div>
+      <div class="movie-grid" id="movieGrid"></div>
     </section>
 
     <section class="about" id="about">
@@ -128,7 +46,8 @@
     </section>
   </main>
 
-  <footer>© 2026 MODHUB.</footer>
+  <footer>© 2026 MODHUB. <a href="admin.html">Admin</a></footer>
+  <script src="content-store.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

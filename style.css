@@ -66,6 +66,20 @@ nav a:hover {
     color: #6957d9;
 }
 
+nav a.admin-nav-link {
+    padding: 8px 14px;
+    border: 1px solid #dcd6ff;
+    border-radius: 20px;
+    background-color: #f0edff;
+    color: #5140c4;
+}
+
+nav a.admin-nav-link:hover {
+    border-color: #6957d9;
+    background-color: #6957d9;
+    color: white;
+}
+
 /* Main content ki width */
 main {
     max-width: 1080px;
@@ -350,6 +364,38 @@ h2 {
     font-weight: bold;
 }
 
+.app-icon img {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+}
+
+.app-icon-fallback {
+    position: absolute;
+}
+
+.app-icon {
+    position: relative;
+    overflow: hidden;
+}
+
+.app-info p {
+    white-space: pre-line;
+}
+
+.app-version {
+    display: block;
+    margin-top: 6px;
+    color: #777d91;
+    font-size: 10px;
+}
+
+.download-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
 /* Alag-alag apps ke icons ke colours */
 .instagram {
     background-color: #f6e5f1;
@@ -445,6 +491,26 @@ h2 {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.poster-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #aeb5ca;
+    font-size: 12px;
+}
+
+.movie-year {
+    display: block;
+    margin: -2px 0 6px;
+    color: #777d91;
+    font-size: 11px;
+}
+
+.movie-card .watch-btn {
+    margin: 0 4px 5px 0;
 }
 
 .movie-card h3 {
@@ -619,10 +685,24 @@ footer {
     font-size: 12px;
 }
 
+footer a {
+    margin-left: 8px;
+    color: #6957d9;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
 /* Jab search mein koi app nahi milta */
 .empty-message {
     color: #777d91;
     padding: 25px 0;
+}
+
+.error-message {
+    color: #b42318;
 }
 /* Mobile screen ke liye design */
 @media (max-width: 560px) {
