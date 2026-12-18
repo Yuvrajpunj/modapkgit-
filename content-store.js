@@ -83,8 +83,8 @@
         category: "Movies",
         releaseYear: "2026",
         trailerUrl: "",
-        downloadUrl: "",
-        viewingUrl: ""
+        downloadUrl: "https://hubcloud.mov/drive/62ovbxo1iv2ovxo",
+        viewingUrl: "https://hdplay4u.tv/watch/tt21357150"
       },
       {
         id: "ramayana-rise-of-a-legend",
