@@ -394,7 +394,7 @@ loginForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const username = document.getElementById("username").value;
   const password = document.getElementById("password").value;
-  if (username !== "punj@" || password !== "punj12") {
+  if (username !== "yuvi@" || password !== "123#") {
     loginError.hidden = false;
     document.getElementById("password").focus();
     return;
