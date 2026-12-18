@@ -77,14 +77,14 @@
     movies: [
       {
         id: "backrooms",
-        name: "Backrooms",
-        imageUrl: "images/Backrooms.jpg",
-        description: "DS4K WEB-DL | Hindi DD5.1 4K 1080p 720p & 480p [x264/10Bit-HEVC]",
+        name: "Avengers: Doomsday",
+        imageUrl: "images/doomsday.jpg",
+        description: "DS4K WEB-DL | Hindi DD5.1 4K 1080p 720p & 480p",
         category: "Movies",
-        releaseYear: "",
+        releaseYear: "2026",
         trailerUrl: "",
-        downloadUrl: "https://hubcloud.mov/drive/b15n0trrk1hd0cm",
-        viewingUrl: "https://play4u.org/tt26657236"
+        downloadUrl: "https://hubcloud.mov/drive/62ovbxo1iv2ovxo",
+        viewingUrl: "https://hubcloud.mov/drive/62ovbxo1iv2ovxo"
       },
       {
         id: "ramayana-rise-of-a-legend",
