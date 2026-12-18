@@ -76,15 +76,15 @@
     ],
     movies: [
       {
-        id: "backrooms",
+        id: "doomsdays",
         name: "Avengers: Doomsday",
         imageUrl: "images/doomsday.jpg",
         description: "DS4K WEB-DL | Hindi DD5.1 4K 1080p 720p & 480p",
         category: "Movies",
         releaseYear: "2026",
         trailerUrl: "",
-        downloadUrl: "https://hubcloud.mov/drive/62ovbxo1iv2ovxo",
-        viewingUrl: "https://hubcloud.mov/drive/62ovbxo1iv2ovxo"
+        downloadUrl: "",
+        viewingUrl: ""
       },
       {
         id: "ramayana-rise-of-a-legend",
@@ -151,6 +151,17 @@
     if (!Array.isArray(value)) {
       throw new Error(`Saved MODHUB ${name} data must be a list.`);
     }
+
+    if (name === "movies") {
+      const legacyMovieIndex = value.findIndex((movie) => movie && movie.id === "backrooms");
+      const hasDoomsday = value.some((movie) => movie && movie.id === "doomsdays");
+      if (legacyMovieIndex !== -1 && !hasDoomsday) {
+        value = [...value];
+        value[legacyMovieIndex] = { ...defaults.movies[0] };
+        localStorage.setItem(keys.movies, JSON.stringify(value));
+      }
+    }
+
     return value;
   }
 
